@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TIC TAC TOE — Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     AMBIENT PARTICLES (always visible)
+══════════════════════════════════════════ -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: PLAYER 1 SETUP
+══════════════════════════════════════════ -->
+<div id="screen-p1" class="screen active">
+  <div class="setup-stage" id="stage-p1">
+    <div class="stage-step-label">
+      <span class="step-dot p1-dot"></span>
+      PLAYER 1
+      <span class="step-line"></span>
+      <span class="step-dot inactive"></span>
+      PLAYER 2
+    </div>
+    <h1 class="arena-title">WHO ARE YOU?</h1>
+
+    <div class="avatar-zone" id="az1">
+      <label for="photo1" class="avatar-ring" id="ring1">
+        <div class="avatar-inner" id="ai1">
+          <span class="plus-icon">＋</span>
+          <span class="upload-hint">TAP TO ADD PHOTO</span>
+        </div>
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="54"/>
+          <circle class="ring-progress p1-ring" cx="60" cy="60" r="54" id="ring-prog1"/>
+        </svg>
+      </label>
+      <input type="file" id="photo1" accept="image/*" hidden/>
+    </div>
+
+    <div class="name-field-wrap">
+      <input type="text" id="name1" class="name-field p1-field" placeholder="Enter your name…" maxlength="18" autocomplete="off"/>
+      <span class="name-underline p1-underline"></span>
+    </div>
+
+    <button class="cta-btn p1-btn" id="btn-p1-next" disabled>
+      <span class="btn-text">NEXT →</span>
+      <span class="btn-shine"></span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: PLAYER 2 SETUP
+══════════════════════════════════════════ -->
+<div id="screen-p2" class="screen">
+  <div class="setup-stage" id="stage-p2">
+    <div class="stage-step-label">
+      <span class="step-dot done-dot">✓</span>
+      PLAYER 1
+      <span class="step-line active-line"></span>
+      <span class="step-dot p2-dot"></span>
+      PLAYER 2
+    </div>
+    <h1 class="arena-title">YOUR CHALLENGER?</h1>
+
+    <div class="avatar-zone" id="az2">
+      <label for="photo2" class="avatar-ring" id="ring2">
+        <div class="avatar-inner" id="ai2">
+          <span class="plus-icon">＋</span>
+          <span class="upload-hint">TAP TO ADD PHOTO</span>
+        </div>
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="54"/>
+          <circle class="ring-progress p2-ring" cx="60" cy="60" r="54" id="ring-prog2"/>
+        </svg>
+      </label>
+      <input type="file" id="photo2" accept="image/*" hidden/>
+    </div>
+
+    <div class="name-field-wrap">
+      <input type="text" id="name2" class="name-field p2-field" placeholder="Enter your name…" maxlength="18" autocomplete="off"/>
+      <span class="name-underline p2-underline"></span>
+    </div>
+
+    <button class="cta-btn p2-btn" id="btn-p2-next" disabled>
+      <span class="btn-text">LET'S GO →</span>
+      <span class="btn-shine"></span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: VS REVEAL
+══════════════════════════════════════════ -->
+<div id="screen-vs" class="screen">
+  <div class="vs-stage">
+    <div class="vs-fighter left" id="vsf1">
+      <div class="vs-avatar-wrap" id="vs-av1"></div>
+      <div class="vs-nametag" id="vs-name1"></div>
+    </div>
+
+    <div class="vs-center-wrap">
+      <div class="vs-word" id="vs-word">VS</div>
+      <div class="vs-flash" id="vs-flash"></div>
+    </div>
+
+    <div class="vs-fighter right" id="vsf2">
+      <div class="vs-avatar-wrap" id="vs-av2"></div>
+      <div class="vs-nametag" id="vs-name2"></div>
+    </div>
+  </div>
+  <button class="cta-btn gold-btn" id="btn-vs-start">
+    <span class="btn-text">⚔ BEGIN MATCH</span>
+    <span class="btn-shine"></span>
+  </button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: GAME
+══════════════════════════════════════════ -->
+<div id="screen-game" class="screen">
+
+  <!-- top hud -->
+  <div class="game-hud">
+    <div class="hud-player hud-left" id="hud-p1">
+      <div class="hud-avatar" id="hud-av1"></div>
+      <div class="hud-info">
+        <span class="hud-name" id="hud-name1"></span>
+        <span class="hud-score-label">WINS</span>
+        <span class="hud-score" id="hud-s1">0</span>
+      </div>
+    </div>
+
+    <div class="hud-mid">
+      <div class="turn-orb" id="turn-orb">
+        <div class="orb-avatar" id="orb-img"></div>
+        <div class="orb-ring"></div>
+      </div>
+      <div class="draw-count">DRAWS <span id="hud-draw">0</span></div>
+    </div>
+
+    <div class="hud-player hud-right" id="hud-p2">
+      <div class="hud-info right">
+        <span class="hud-name" id="hud-name2"></span>
+        <span class="hud-score-label">WINS</span>
+        <span class="hud-score" id="hud-s2">0</span>
+      </div>
+      <div class="hud-avatar" id="hud-av2"></div>
+    </div>
+  </div>
+
+  <!-- board -->
+  <div class="arena-board-wrap">
+    <div class="arena-board" id="board">
+      <div class="cell" data-i="0"></div>
+      <div class="cell" data-i="1"></div>
+      <div class="cell" data-i="2"></div>
+      <div class="cell" data-i="3"></div>
+      <div class="cell" data-i="4"></div>
+      <div class="cell" data-i="5"></div>
+      <div class="cell" data-i="6"></div>
+      <div class="cell" data-i="7"></div>
+      <div class="cell" data-i="8"></div>
+    </div>
+    <canvas id="crack-canvas"></canvas>
+    <div class="board-glow" id="board-glow"></div>
+  </div>
+
+  <div class="game-actions">
+    <button class="action-btn" id="btn-newround">↺ New Round</button>
+    <button class="action-btn ghost" id="btn-gamehome">⌂ Home</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: WINNER
+══════════════════════════════════════════ -->
+<div id="screen-win" class="screen">
+  <div class="win-stage">
+    <div class="win-rays" id="win-rays"></div>
+    <div class="crown-float">👑</div>
+    <div class="win-ring-outer">
+      <div class="win-ring-inner">
+        <div class="win-avatar" id="win-av"></div>
+      </div>
+    </div>
+    <div class="win-label">WINNER</div>
+    <div class="win-playername" id="win-pname"></div>
+    <div class="confetti-layer" id="confetti-layer"></div>
+    <div class="win-btns">
+      <button class="cta-btn gold-btn" id="btn-rematch">
+        <span class="btn-text">↺ REMATCH</span>
+        <span class="btn-shine"></span>
+      </button>
+      <button class="action-btn ghost" id="btn-winhome">⌂ Change Players</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: DRAW
+══════════════════════════════════════════ -->
+<div id="screen-draw" class="screen">
+  <div class="win-stage">
+    <div class="draw-emoji">🤝</div>
+    <div class="win-label">IT'S A DRAW</div>
+    <div class="win-playername">Well fought, both of you!</div>
+    <div class="win-btns">
+      <button class="cta-btn gold-btn" id="btn-draw-rematch">
+        <span class="btn-text">↺ PLAY AGAIN</span>
+        <span class="btn-shine"></span>
+      </button>
+      <button class="action-btn ghost" id="btn-drawhome">⌂ Change Players</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
